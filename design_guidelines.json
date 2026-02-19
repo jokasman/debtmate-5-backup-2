@@ -1,0 +1,158 @@
+{
+  "identity": {
+    "name": "E1",
+    "role": "Creative Designer",
+    "mission": "Create a minimalist, mobile-first collaborative debt management app that feels like a native fintech experience."
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Inter, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "styles": {
+      "h1": "text-3xl font-bold tracking-tight",
+      "h2": "text-2xl font-semibold tracking-tight",
+      "h3": "text-xl font-semibold tracking-tight",
+      "body": "text-base font-normal leading-relaxed",
+      "small": "text-sm font-medium text-muted-foreground",
+      "number_positive": "font-mono font-bold text-emerald-600 dark:text-emerald-400",
+      "number_negative": "font-mono font-bold text-rose-600 dark:text-rose-400",
+      "number_neutral": "font-mono font-medium text-foreground"
+    }
+  },
+  "colors": {
+    "primary": {
+      "name": "Teal Petrol",
+      "hex": "#0F766E",
+      "tailwind": "teal-700",
+      "description": "Used for primary actions, active states, and brand identity."
+    },
+    "semantic": {
+      "success": {
+        "hex": "#22c55e",
+        "tailwind": "green-500",
+        "usage": "Positive balances, credits, success states."
+      },
+      "danger": {
+        "hex": "#ef4444",
+        "tailwind": "red-500",
+        "usage": "Negative balances, debts, destructive actions."
+      },
+      "warning": {
+        "hex": "#f59e0b",
+        "tailwind": "amber-500",
+        "usage": "Pending actions, alerts."
+      }
+    },
+    "background": {
+      "light": "#FFFFFF",
+      "dark": "#09090b",
+      "subtle_light": "#F8FAFC",
+      "subtle_dark": "#18181b"
+    },
+    "text": {
+      "primary": "text-foreground",
+      "secondary": "text-muted-foreground",
+      "inverse": "text-primary-foreground"
+    }
+  },
+  "layout": {
+    "grid_system": "Mobile-first 1 column, expanding to 2-3 columns on tablet/desktop.",
+    "spacing": {
+      "container_padding": "p-4 md:p-6 lg:p-8",
+      "section_gap": "gap-6",
+      "item_gap": "gap-3"
+    },
+    "containers": {
+      "card": "rounded-xl border bg-card text-card-foreground shadow-sm",
+      "modal": "rounded-xl sm:rounded-2xl",
+      "bottom_sheet": "rounded-t-xl"
+    },
+    "navigation": {
+      "mobile": "Fixed bottom navigation bar with 4-5 items.",
+      "desktop": "Top navigation bar or sidebar."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-6 font-medium shadow-md transition-transform active:scale-95",
+      "secondary": "rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/80 h-12 px-6 font-medium transition-transform active:scale-95",
+      "ghost": "rounded-full hover:bg-accent hover:text-accent-foreground h-12 px-4 font-medium",
+      "destructive": "rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90 h-12 px-6 font-medium shadow-sm"
+    },
+    "cards": {
+      "dashboard_summary": "p-6 flex flex-col gap-2 bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-950 border-none shadow-md",
+      "transaction_item": "p-4 flex items-center justify-between hover:bg-accent/50 transition-colors cursor-pointer border-b last:border-0"
+    },
+    "inputs": {
+      "default": "h-12 rounded-lg border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": "shadow-sm for cards, shadow-lg for floating elements/modals.",
+    "borders": "1px solid border-border. Use divide-y for lists.",
+    "glassmorphism": "backdrop-blur-md bg-background/80 sticky top-0 z-50 border-b",
+    "animations": {
+      "hover": "transition-all duration-200 ease-in-out",
+      "enter": "animate-in fade-in zoom-in-95 duration-300",
+      "exit": "animate-out fade-out zoom-out-95 duration-200"
+    }
+  },
+  "image_urls": {
+    "landing_hero": {
+      "url": "https://images.unsplash.com/photo-1765991736112-947360518547?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwxfHxmcmllbmRzJTIwZGluaW5nJTIwdG9nZXRoZXIlMjBoYXBweXxlbnwwfHx8fDE3NzE0MjI5ODd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Friends dining together, happy atmosphere. Use for Landing Page Hero section.",
+      "category": "hero"
+    },
+    "auth_background": {
+      "url": "https://images.unsplash.com/photo-1765405016361-5881d4f8982b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwYWJzdHJhY3QlMjBmaW5hbmNlJTIwc2hhcGVzfGVufDB8fHx8MTc3MTQyMjk5MHww&ixlib=rb-4.1.0&q=85",
+      "description": "Minimalist abstract architecture. Use for Login/Signup page background or subtle overlay.",
+      "category": "background"
+    },
+    "empty_state_group": {
+      "url": "https://images.unsplash.com/photo-1767206106390-111946396767?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwzfHxmcmllbmRzJTIwZGluaW5nJTIwdG9nZXRoZXIlMjBoYXBweXxlbnwwfHx8fDE3NzE0MjI5ODd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Group of people on beach. Use for 'No Groups' empty state.",
+      "category": "empty_state"
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Stroke width 1.5px or 2px. Consistent size (usually w-5 h-5 or w-6 h-6)."
+  },
+  "accessibility": {
+    "contrast": "Ensure text meets WCAG AA standards. Use high contrast for financial data.",
+    "touch_targets": "Minimum 44x44px for all interactive elements.",
+    "labels": "All inputs and buttons must have aria-labels or visible labels."
+  },
+  "instructions_to_main_agent": [
+    "Implement a 'Mobile-First' approach. Test layouts on 375px width first.",
+    "Use 'lucide-react' for all icons.",
+    "Ensure Dark Mode is fully supported using Tailwind's 'dark:' modifier.",
+    "Use 'Sonner' for toast notifications.",
+    "For financial values, ALWAYS use the 'number_positive' (Green) or 'number_negative' (Red) styles defined in typography.",
+    "The 'Dashboard' should be the home view, showing a summary of 'Total Owed' and 'Total Owed to You'.",
+    "Use Shadcn UI components but customize them with the rounded-xl and rounded-full styles defined above.",
+    "Add 'data-testid' to ALL interactive elements (buttons, inputs, links, cards) for testing."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: 'transition: all'. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms.",
+    "You MUST NOT center align the app container, ie do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style.",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Create new components that match the style and conventions of existing components when needed.",
+    "Examine existing components to understand the project's component patterns before creating new ones.",
+    "Components MUST use named exports (export const ComponentName = ...).",
+    "Pages MUST use default exports (export default function PageName() {...}).",
+    "Use 'sonner' for toasts. Sonner component are located in '/app/src/components/ui/sonner.tsx'."
+  ]
+}

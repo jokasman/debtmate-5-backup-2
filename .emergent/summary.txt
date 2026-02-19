@@ -1,0 +1,149 @@
+<analysis>**original_problem_statement:**
+O utilizador pretende construir uma aplicação web mobile-first para gestão colaborativa de dívidas chamada DebtMate.
+
+PRODUCT REQUIREMENTS:
+- **Core Features:** Os utilizadores devem ser capazes de criar entidades (pessoas, empresas), registar dívidas e pagamentos entre elas, e colaborar em grupos partilhados.
+- **Mobile-First UX:** A interface deve ser minimalista, limpa e extremamente simples, otimizada para uso em telemóveis, com ações principais (criar dívida/pagamento, saldar dívida) acessíveis em poucos toques.
+- **Groups:** Funcionalidade de criação de grupos, convite de membros e gestão partilhada de dívidas dentro do grupo.
+- **Intelligent Settlement:** O sistema deve calcular automaticamente as posições líquidas, simplificar cadeias de dívidas e minimizar o número de transações necessárias.
+- **Soft-Delete with Audit Log:** A eliminação de dívidas ou pagamentos não os deve apagar permanentemente. Em vez disso, devem ser marcados como eliminados e uma entrada imutável deve ser criada num histórico de auditoria para garantir a rastreabilidade.
+- **Authentication:** Autenticação self-hosted com Google OAuth, independente de serviços Emergent, configurada para ser implementada no Vercel (frontend) e Railway (backend).
+
+**User's preferred language**: O utilizador comunica em **Português (pt)**. O próximo agente DEVE responder exclusivamente em Português.
+
+**what currently exists?**
+Uma aplicação full-stack funcional com um backend FastAPI e um frontend React. A aplicação suporta autenticação self-hosted via Google OAuth, gestão de dívidas e pagamentos em grupo, e dois modos de visualização de saldo (bruto e simplificado). A arquitetura foi adaptada para ser implementada no Vercel e Railway, com as devidas correções de CORS, cookies e dependências de build.
+
+**Last working item**:
+- **Last item agent was working:** Implementar um sistema de soft-delete para dívidas e pagamentos. A tarefa consiste em modificar os endpoints de eliminação para não apagar os registos da base de dados, mas sim marcá-los como eliminados (adicionando um campo ) e, ao mesmo tempo, criar uma entrada num novo histórico de auditoria () que é imutável.
+- **Status:** IN PROGRESS
+- **Agent Testing Done:** N
+- **Which testing method agent to use?** backend testing agent
+- **User Testing Done:** N
+
+**All Pending/In progress Issue list**:
+- **Issue 1: (P0)** Implementação do soft-delete e histórico de auditoria está incompleta.
+
+  - **Issues Detail:**
+    - **Issue 1: Completar a funcionalidade de soft-delete e histórico imutável.**
+      - **Attempted fixes:** O agente iniciou a implementação no backend. Adicionou o modelo Pydantic  e o campo  aos modelos  e  no ficheiro . Começou a modificar os endpoints  e .
+      - **Next debug checklist:**
+        1.  **Backend ():**
+            *   Finalizar a lógica no endpoint  para:
+                *   Criar e guardar uma entrada na coleção  com os detalhes da dívida.
+                *   Atualizar o documento da dívida definindo o campo  para a data atual (em vez de o apagar).
+            *   Implementar a mesma lógica para o endpoint .
+            *   **CRÍTICO:** Modificar todos os endpoints  que devolvem listas de dívidas e pagamentos (ex: , ) para filtrar e excluir os documentos que tenham o campo  preenchido.
+            *   Criar um novo endpoint  para obter e apresentar o histórico de auditoria do grupo.
+        2.  **Frontend ():**
+            *   Garantir que os botões de eliminar nas listas de dívidas e pagamentos chamam os endpoints  corretos.
+            *   Adicionar uma nova secção ou tab para visualizar o histórico de auditoria, obtido a partir do novo endpoint do backend.
+      - **Why fix this issue and what will be achieved with the fix?** Para cumprir o requisito do utilizador de ter um histórico completo e imutável de todas as transações, incluindo as que foram eliminadas, garantindo total rastreabilidade.
+      - **Status:** IN PROGRESS
+      - **Is recurring issue?** N
+      - **Should Test frontend/backend/both after fix?** both
+      - **Blocked on other issue:** None
+
+**In progress Task List**:
+Nenhum. A tarefa atual é considerada a resolução de um requisito pendente.
+
+**Upcoming and Future Tasks**
+- **Upcoming Tasks:**
+  - **(P1)** Frontend UI para o histórico de auditoria: Implementar uma vista no frontend para apresentar os dados do novo endpoint de histórico.
+- **Future Tasks:**
+  - **(P2)** Suporte offline básico (PWA): Implementar um service worker para permitir funcionalidade offline.
+  - **(P2)** Simulação de pagamentos: Adicionar uma funcionalidade que permita aos utilizadores ver o impacto de um pagamento antes de o registar.
+  - **(P3)** Notificações Push (opcional): Adicionar notificações para eventos importantes (ex: nova dívida, pagamento registado).
+
+**Completed work in this session**
+- **Self-Hosted Google OAuth:** Implementada autenticação completa com Google OAuth, compatível com Vercel/Railway, sem dependências de serviços Emergent.
+- **CORS & Auth Flow Fix:** Corrigidos problemas de autenticação cross-origin entre o frontend no Vercel e o backend no Railway, ajustando a ordem do middleware CORS, configuração de cookies e origens permitidas.
+- **Vercel Build Failure Fix:** Resolvido um problema de build no Vercel, forçando o uso de Node.js v20 e versões compatíveis de dependências () através de ,  e .
+- **Railway Build Failure Fix:** Limpo o ficheiro , removendo a dependência  que estava a causar falhas no deploy do backend.
+- **Balance Calculation Logic Fix:** Corrigida a lógica de cálculo do saldo no Modo Bruto para lidar corretamente com pagamentos que excedem o valor da dívida, criando uma nova dívida para o credor.
+
+**Earlier issues found/mentioned but not fixed**
+Nenhum.
+
+**Known issue recurrence from previous fork**
+Nenhum.
+
+**Code Architecture**
+
+
+**Key Technical Concepts**
+- **Backend:** FastAPI, MongoDB (com ), Pydantic
+- **Frontend:** React, React Router, Shadcn UI, Tailwind CSS
+- **Authentication:** Self-hosted Google OAuth 2.0 (Authorization Code Flow)
+- **Real-time:** WebSockets para atualizações em tempo real
+- **Deployment:** Arquitetura desenhada para Vercel (frontend) e Railway (backend)
+
+**key DB schema**
+- : {user_id, google_id, email, name, picture}
+- root: {group_id, name, members, created_by}
+- : {entity_id, name, group_id, created_by}
+- : {debt_id, group_id, debtor_id, creditor_id, amount, note, **deleted_at**}
+- : {payment_id, group_id, payer_id, receiver_id, amount, note, **deleted_at**}
+- : {session_token, user_id, expires_at}
+- : {log_id, group_id, action (DELETED_DEBT, DELETED_PAYMENT), user_id, timestamp, details}
+
+**changes in tech stack**
+- A autenticação foi migrada de uma solução gerida pelo Emergent para uma implementação totalmente self-hosted de Google OAuth 2.0.
+- As dependências de build do frontend foram ajustadas para garantir compatibilidade com ambientes de deployment como o Vercel (fixando a versão do Node.js).
+
+**All files of reference**
+- : Ficheiro principal do backend. Foi modificado extensivamente para implementar a autenticação self-hosted, corrigir a lógica de cálculo de saldos e iniciar a implementação do soft-delete.
+- : Contexto de autenticação do React, reescrito para o fluxo de autenticação self-hosted.
+- : Página principal da aplicação, onde a lógica de visualização de saldos, dívidas e pagamentos foi alterada.
+- : Modificado para forçar versões de Node.js e dependências () para corrigir problemas de build.
+- : Limpo de dependências desnecessárias () para corrigir falhas de deploy.
+- , , : Criados para forçar a versão correta do Node.js no Vercel.
+- : Documentação para configurar as credenciais do Google OAuth.
+
+**Areas that need refactoring**:
+- A lógica de cálculo de saldos em  () foi refatorada várias vezes. Poderia beneficiar de uma revisão final para garantir clareza e eficiência, especialmente após a adição da filtragem de itens eliminados.
+
+**key api endpoints**
+- : Troca o código de autorização do Google por um token de sessão.
+- : Obtém os dados do utilizador autenticado.
+- : Termina a sessão do utilizador.
+- : Obtém os saldos (bruto e simplificado) de um grupo.
+- : (Em progresso) Marca uma dívida como eliminada e cria um registo de auditoria.
+- : (Em progresso) Marca um pagamento como eliminado e cria um registo de auditoria.
+
+**Critical Info for New Agent**
+- **Self-Hosted Architecture:** A aplicação é concebida para ser implementada fora do ambiente Emergent (Vercel/Railway). Toda a lógica de autenticação e CORS foi ajustada para este cenário. Não reintroduza dependências do Emergent.
+- **Build Environment:** O build do frontend é sensível à versão do Node.js. As configurações em ,  e  foram adicionadas para forçar o Node.js v20 e são cruciais para o sucesso do deploy.
+- **Priority Task:** A prioridade máxima é concluir a implementação do sistema de soft-delete e do histórico de auditoria, tanto no backend como no frontend. Isto inclui modificar todos os endpoints  para filtrar os registos eliminados.
+
+**documents and test reports created in this job**
+- 
+- 
+- 
+- 
+- 
+
+**Last 10 User Messages and any pending HUMAN messages**
+1.  **User:** Pede para alterar o cálculo de saldos no modo Bruto para que pagamentos em excesso criem uma dívida inversa. Pede também para mostrar os totais a pagar/receber por entidade.
+2.  **Agent:** Compreende, analisa o código e implementa as correções no backend e frontend.
+3.  **User:** Solicita uma nova funcionalidade: ao eliminar dívidas/pagamentos, eles devem desaparecer da vista principal, mas ser guardados num histórico imutável para rastreabilidade, registando quem eliminou e quando.
+4.  **Agent:** Compreende e começa a implementar o sistema de soft-delete e auditoria, adicionando um novo modelo  e modificando os endpoints de eliminação no backend. (Estado atual)
+
+**Project Health Check:**
+- **Broken:** Nenhum.
+- **Mocked:** Nenhum.
+
+**3rd Party Integrations**
+- **Google OAuth 2.0:** Utiliza as credenciais do utilizador (requer User API Key) para um fluxo de autenticação totalmente self-hosted.
+
+**Testing status**
+- **Testing agent used after significant changes:** YES (para funcionalidades anteriores).
+- **Troubleshoot agent used after agent stuck in loop:** NO.
+- **Test files created:** Nenhum.
+- **Known regressions:** Nenhuma.
+
+**Credentials to test flow:**
+O fluxo de autenticação requer credenciais do Google Cloud. O utilizador deve fornecer  e  nos ficheiros , seguindo as instruções em .
+
+**What agent forgot to execute**
+O agente estava no meio da implementação da funcionalidade de soft-delete. O passo crucial que ainda não foi executado é modificar os endpoints  (como  e outros que listam dívidas/pagamentos) para filtrar e excluir os registos que foram marcados como eliminados (i.e., que têm o campo  preenchido). Sem isso, os itens eliminados continuarão a aparecer na UI.</analysis>

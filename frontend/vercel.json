@@ -1,0 +1,11 @@
+{
+  "framework": "create-react-app",
+  "buildCommand": "yarn build",
+  "installCommand": "yarn install",
+  "outputDirectory": "build",
+  "build": {
+    "env": {
+      "NODE_VERSION": "20"
+    }
+  }
+}

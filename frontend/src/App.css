@@ -1,0 +1,185 @@
+/* DebtMate App Styles */
+
+/* Main app container - no center align */
+.app-container {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Page content with bottom nav space */
+.page-content {
+    flex: 1;
+    padding-bottom: 5rem;
+}
+
+/* Balance card gradient */
+.balance-card {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(173 77% 20%) 100%);
+}
+
+.dark .balance-card {
+    background: linear-gradient(135deg, hsl(173 58% 25%) 0%, hsl(173 58% 15%) 100%);
+}
+
+/* Transaction list item */
+.transaction-item {
+    @apply flex items-center justify-between p-4 hover:bg-accent/50 transition-colors cursor-pointer border-b last:border-0;
+}
+
+/* Entity avatar placeholder */
+.entity-avatar {
+    @apply w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold text-sm;
+}
+
+/* Quick action button */
+.quick-action-btn {
+    @apply flex flex-col items-center gap-2 p-4 rounded-xl bg-secondary hover:bg-secondary/80 transition-colors active:scale-95;
+}
+
+/* Floating action button */
+.fab {
+    @apply fixed bottom-20 right-4 z-40 w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center active:scale-95 transition-transform;
+}
+
+/* Modal/Sheet mobile friendly */
+.mobile-sheet {
+    @apply rounded-t-2xl max-h-[90vh] overflow-y-auto;
+}
+
+/* Input with currency */
+.currency-input-wrapper {
+    @apply relative;
+}
+
+.currency-input-wrapper .currency-symbol {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-medium;
+}
+
+.currency-input-wrapper input {
+    @apply pl-8;
+}
+
+/* Summary card */
+.summary-card {
+    @apply p-4 rounded-xl border bg-card;
+}
+
+/* Progress bar for debts */
+.debt-progress {
+    @apply h-1.5 rounded-full bg-secondary overflow-hidden;
+}
+
+.debt-progress-fill {
+    @apply h-full rounded-full bg-primary transition-all duration-300;
+}
+
+/* Empty state */
+.empty-state {
+    @apply flex flex-col items-center justify-center py-12 px-4 text-center;
+}
+
+.empty-state-icon {
+    @apply w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-4;
+}
+
+/* Badge variants */
+.badge-success {
+    @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400;
+}
+
+.badge-danger {
+    @apply bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400;
+}
+
+.badge-warning {
+    @apply bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400;
+}
+
+/* Loading skeleton pulse */
+@keyframes skeleton-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.skeleton-pulse {
+    animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Pull to refresh indicator */
+.pull-indicator {
+    @apply absolute top-0 left-1/2 -translate-x-1/2 -translate-y-full p-2;
+}
+
+/* Swipe actions */
+.swipe-action {
+    @apply absolute top-0 bottom-0 flex items-center px-4;
+}
+
+.swipe-action-delete {
+    @apply right-0 bg-destructive text-destructive-foreground;
+}
+
+.swipe-action-edit {
+    @apply left-0 bg-primary text-primary-foreground;
+}
+
+/* Tab bar active indicator */
+.tab-indicator {
+    @apply absolute bottom-0 h-0.5 bg-primary rounded-full transition-all duration-300;
+}
+
+/* Number formatting */
+.mono-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Touch feedback */
+.touch-feedback {
+    @apply relative overflow-hidden;
+}
+
+.touch-feedback::after {
+    content: '';
+    @apply absolute inset-0 bg-foreground/5 opacity-0 transition-opacity;
+}
+
+.touch-feedback:active::after {
+    @apply opacity-100;
+}
+
+/* Status indicator dot */
+.status-dot {
+    @apply w-2 h-2 rounded-full;
+}
+
+.status-dot-pending {
+    @apply bg-amber-500;
+}
+
+.status-dot-partial {
+    @apply bg-blue-500;
+}
+
+.status-dot-paid {
+    @apply bg-emerald-500;
+}
+
+/* Group card */
+.group-card {
+    @apply p-4 rounded-xl border bg-card hover:bg-accent/50 transition-colors cursor-pointer active:scale-[0.98];
+}
+
+/* Member avatar stack */
+.avatar-stack {
+    @apply flex -space-x-2;
+}
+
+.avatar-stack .avatar {
+    @apply w-8 h-8 rounded-full border-2 border-background;
+}
